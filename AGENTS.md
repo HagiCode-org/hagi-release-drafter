@@ -38,6 +38,7 @@ Requires Node.js 24+. Scripts are TypeScript run directly by Node, so there is n
 - `test/`: node tests, with `test/fixtures/` (including `make-fixture-repo.sh` and a stub `gh` in `stub-gh/`), `test/golden/`, and `test/support/`
 - `README*.md`: English plus nine translations (`zh-CN`, `zh-Hant`, `ja-JP`, `ko-KR`, `de-DE`, `fr-FR`, `es-ES`, `pt-BR`, `ru-RU`)
 - `.github/workflows/`: `ci.yml`, `npm-publish.yml`, `release-draft.yml`
+- `.gitea/workflows/sync-main.yml`: NAS job that keeps GitHub's `main` following the NAS `main` (fast-forward only)
 
 ## Release & Publishing
 
@@ -53,6 +54,7 @@ Requires Node.js 24+. Scripts are TypeScript run directly by Node, so there is n
 - Keep the action free of runtime dependencies and build steps; it runs `scripts/release-notes.ts` directly on Node.js 24. Dev dependencies are exact-pinned.
 - Changes to version-bump rules, section mapping, the 100-entry limit, tier ordering, the `skip-release-notes` subject marker, or `--start-tag` / `--end-tag` semantics need matching updates to the golden tests and to every `README*.md`.
 - Shallow checkouts must keep failing fast; consumers need `fetch-depth: 0` and `fetch-tags: true`.
+- Workflow form `local-hub-source` (see `hagi:repo-workflow`): commit on `main` and `git push origin main` to the NAS, which relays to GitHub. Never push to the GitHub remote directly, and never force-push.
 
 ## References
 

@@ -329,6 +329,20 @@ already have. A URL that contains a username or password is rejected.
 - GitHub-hosted runners include `gh` and `git`. On a self-hosted runner, install the GitHub CLI.
 - The action installs Node.js 24 itself through `actions/setup-node`.
 
+## Development
+
+Requires Node.js 24+ and pnpm (pinned in `package.json`; run `corepack enable` once).
+
+```bash
+pnpm install
+pnpm run typecheck   # tsc --noEmit
+pnpm test            # node --test over test/**/*.test.ts
+pnpm run build       # compiles the CLI to dist/ (gitignored)
+pnpm run pack:check  # npm pack --dry-run
+```
+
+`AGENTS.md` lists the layout (`scripts/`, `test/`, `.github/workflows/`) and the rules for changing the engine.
+
 ## License
 
 Not yet decided. A license must be chosen before this repository is published.
